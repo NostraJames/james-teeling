@@ -176,11 +176,11 @@
         <div class="cs-hero__content">
             <p class="modal__kicker">A multi-agent deal-sourcing workforce</p>
             <h1 class="modal__title">AI-Assisted M&amp;A Origination System</h1>
-            <p class="hero__blurb">A multi-agent AI workflow that turns each private-equity client's investment thesis into a tailored, scored list of acquisition targets — and remembers every company it touches.</p>
+            <p class="hero__blurb">A multi-agent AI workflow that turns each private-equity client's investment thesis into a tailored, scored list of acquisition targets and remembers every company it touches.</p>
             <p class="cs-hero__meta">
-                <span><strong>Role</strong> — AI Systems Designer / Architect</span>
-                <span><strong>Timeline</strong> — 2026, shipped, in use</span>
-                <span><strong>Domain</strong> — M&amp;A / Private Equity</span>
+                <span><strong>Role:</strong> AI Systems Designer / Architect</span>
+                <span><strong>Timeline:</strong> 2026, shipped, in use</span>
+                <span><strong>Domain:</strong> M&amp;A / Private Equity</span>
             </p>
         </div>
     </section>
@@ -233,7 +233,7 @@
         <!-- Solution Part 2: The PEG Database -->
         <section class="content-section">
             <h2 class="section-title">Solution Part 2: The PEG Database</h2>
-            <p>The second problem came from my own work. I wanted to be self-sufficient as a BD. I didn't want to keep asking peers about PE clients — their thesis, what they were looking for, what they'd already acquired. I wanted to research it myself and be more capable. If I had all that information in one place, searchable and organized, I could do my job better. And if other new BDs had access to it, they'd get up to speed faster too.</p>
+            <p>The second problem came from my own work. I wanted to be self-sufficient as a BD. I didn't want to keep asking peers about PE clients: their thesis, what they were looking for, what they'd already acquired. I wanted to research it myself and be more capable. If I had all that information in one place, searchable and organized, I could do my job better. And if other new BDs had access to it, they'd get up to speed faster too.</p>
             <p>I didn't build a database in the traditional sense. No infrastructure, no backend. Instead, I built a searchable HTML interface backed by a JSON file. Everything lives on OneDrive, where the whole team can access it. It's simple, it's shareable, and when we have the capacity to build real infrastructure, we can evolve it into something more robust.</p>
             <p>When a BD needs to find PE clients, they search by industry keywords, location, or company size. The keywords are reverse-engineered from what each PEG profile actually contains. Each profile holds whatever that PE firm provided: their thesis, past acquisitions, regions they focus on, budget sizes, EBITDA ranges, revenue bands, employee count preferences, anything that defines what they're looking for.</p>
             <p>An agent takes new PEG notes and updates, turns them into JSON files, and then triggers a Python script to regenerate the searchable HTML interface. Profiles stay current because the firm is in constant conversation with these PE clients. When a BD or banker learns something new in a call, they send it to the two people managing the system. They update the profiles with the change. If a client says "we're interested in data centers in Texas," and then later says "actually, Oklahoma is the priority," that gets recorded and searchable the next time someone's looking.</p>
@@ -254,7 +254,7 @@
         <section class="content-section">
             <h2 class="section-title">Tech & Architecture</h2>
             <p>The stack is deliberately simple. Claude agents handle research, verification, and profile updates. Python scripts take JSON files and markdown documents and generate PDFs or searchable HTMLs depending on what's needed. Everything lives on OneDrive so the team can access it.</p>
-            <p>For the research workflow, the architecture came from building. I started with a researcher agent and manually verified its output. That was time-consuming, so I built a verifier agent to do it. The verification loop — researcher writing, verifier checking, back-and-forth until credibility passes — is the core design. Each agent has one job. Narrow scope means easier to test, easier to trust, easier to improve.</p>
+            <p>For the research workflow, the architecture came from building. I started with a researcher agent and manually verified its output. That was time-consuming, so I built a verifier agent to do it. The verification loop is the core design: the researcher writes, the verifier checks, and they go back and forth until credibility passes. Each agent has one job. Narrow scope means easier to test, easier to trust, easier to improve.</p>
             <p>For the PEG database, an agent takes new PEG notes and updates, turns them into JSON files, and then triggers the Python script to regenerate the searchable HTML interface. The data lives in JSON because it's human-readable, diff-able, and easy to version. When new information comes in from conversations with PEG clients, it gets added to the JSON and the Python script regenerates the HTML. OneDrive handles sharing across the team.</p>
             <p>The philosophy throughout is pragmatism. Start with what's simple and shareable. Avoid infrastructure you don't need yet. If RAG and a vector database make sense down the line, that's an evolution, not a complete rebuild.</p>
         </section>
@@ -265,8 +265,8 @@
             <p>The two systems unlocked different kinds of value.</p>
             <p>On the research side, having credible, sourced information readily available changed what the firm could pursue. They now have the confidence to take on more seller representations. Before, approaching a seller meant doing research on the fly, hoping it held up. Now they can say they have researched the landscape, understand the industry, and can speak to what buyers are actually looking for. That credibility opens doors.</p>
             <p>On the database side, the shift was about self-sufficiency. New BDs are no longer dependent on tribal knowledge or asking veterans "which PE client would want this?" They can access the full profile of each client, understand their thesis, and generate campaign lists tailored to specific PEGs. Those nuanced, PEG-specific lists outperform broad industry lists. A BD can now do the work themselves.</p>
-            <p>The broader impact is team confidence. The President has said people feel more confident in their work. That matters. There's also been a shift in team dynamic. It's become less about asking the right person and more about a stronger team mentality — everyone has access to the same information.</p>
-            <p>We don't have hard metrics on deal velocity or close rates. But the confidence, the self-sufficiency, and the ability to pursue sell-side representation where we couldn't before — those are real shifts.</p>
+            <p>The broader impact is team confidence. The President has said people feel more confident in their work. That matters. There's also been a shift in team dynamic. It's become less about asking the right person and more about a stronger team mentality, since everyone has access to the same information.</p>
+            <p>We don't have hard metrics on deal velocity or close rates. But the confidence, the self-sufficiency, and the ability to pursue sell-side representation where we couldn't before are real shifts.</p>
         </section>
 
         <!-- Tech stack -->
@@ -290,7 +290,7 @@
             <p>Building this reinforced some core beliefs and taught me hard lessons I'd learned before.</p>
             <p>On architecture, I learned that designing agents with narrow, single-purpose roles works. One agent that's really good at researching will outperform one agent trying to research, verify, edit, and publish all at once. Clear contracts between agents make the whole system more trustworthy and easier to debug.</p>
             <p>On data, I already believed the durable asset is the information layer, not the model running on top of it. This project reinforced it. The PEG database will outlive whatever AI tools we use. If we swap to a different model or a different workflow tomorrow, the data stays. That's the real value.</p>
-            <p>On adoption, I learned — or relearned — that over-engineering kills usage. The interface has to be accessible to people who aren't technical. I've made this mistake before, shipping something that's technically impressive but too complicated for the team to actually use. This time I started with a searchable HTML form and stayed simple. That was the right call.</p>
+            <p>On adoption, I learned, or relearned, that over-engineering kills usage. The interface has to be accessible to people who aren't technical. I've made this mistake before, shipping something that's technically impressive but too complicated for the team to actually use. This time I started with a searchable HTML form and stayed simple. That was the right call.</p>
             <p>On trust, I learned that in M&A, information has to be right. Speed matters, but not as much as credibility. The verification loop costs tokens and time, but it's worth it. A wrong "fact" handed to a PE client or a prospect is worse than moving a few minutes slower.</p>
         </section>
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-  <!-- The Opt-In Rebuild: 400K -> 10.7M. A floor that barely moves, then a step change. -->
+  <!-- The Opt-In Rebuild: 400K -> 15M. A floor that barely moves, then a step change. -->
   <defs>
     <linearGradient id="oiFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f6a06b" stop-opacity=".46"/>
