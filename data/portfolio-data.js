@@ -47,31 +47,29 @@ const PROJECTS = [
   {
     id: 'ma-origination',
     art: './assets/posters/ma-origination.svg', artType: 'line',
-    title: 'M&A Origination',
+    title: 'M&A Research',
     initial: 'M',
-    kicker: 'A multi-agent deal-sourcing workforce',
+    kicker: 'Industry research that checks its own work',
     badge: 'Shipped',
     cat: 'ai',
     bg: 'linear-gradient(155deg,#645c50,#2e2b25)',
-    metric: '25 scored targets from one thesis',
-    blurb: 'Specialised agents research companies, keep each client’s investment thesis alive, and score company-to-client fit.',
-    tags: ['Multi-Agent Orchestration', 'Claude Code', 'MCP', 'Human-in-the-Loop', 'Markdown + Git'],
+    metric: 'Every claim checked against its source',
+    blurb: 'A research workflow that verifies and corrects itself and explains an industry in plain language, plus one home for every client’s investment thesis.',
+    tags: ['Multi-Agent Orchestration', 'Claude Code', 'Verification Loop', 'Human-in-the-Loop', 'Python'],
     metrics: [
-      { value: '25', label: 'fully-scored targets in one campaign' },
       { value: '4', label: 'agent relay: research → verify → edit → publish' },
-      { value: '0', label: 'fabricated contacts, by design' }
+      { value: '45–60', label: 'minutes to a sourced industry report' },
+      { value: '1', label: 'central home for client theses and notes' }
     ],
-    gist: 'Boutique M&A origination ran on human memory, and every campaign started from a blank page. I designed and built a coordinated team of narrow AI agents on top of a durable data layer, and it is live and in use at the firm. Knowledge now carries over from one campaign to the next. AI drafts, humans decide.',
+    gist: 'We needed to understand an industry before talking to anyone in it, and what we knew about our clients lived in people’s heads. I built a research workflow that validates and corrects its own findings, and one searchable place for client theses and conversation notes. It is in use at the firm. AI drafts, humans decide.',
     sections: [
-      { kicker: 'the bet', head: 'The memory matters more than the agents.',
-        body: 'Two living stores are the spine: one investment thesis per private-equity client, and a tracker of every company the firm has ever touched: which campaign, which client, why, and what happened. Tooling changes; the theses and the tracker come with the firm.' },
-      { kicker: 'what I built', head: 'Narrow agents with clean contracts.',
-        body: 'A Thesis Architect turns intake calls into a living, dated thesis that tags inferences apart from stated facts. A List Builder translates its firmographics into a search that excludes companies the firm already owns. A Matcher scores fit in both directions: one thesis to a list, and one company to every client.',
-        pull: 'Fit and confidence are scored separately, so thin data lowers confidence without faking a low fit.' },
-      { kicker: 'the design rule', head: 'Separate generation from verification.',
-        body: 'Deep research runs as a relay: an Ultra-Researcher drafts, then an adversarial Verifier re-checks every claim against sources and flags what isn’t supported, then an Editor tightens, then a Publisher formats. A lone model produces confident, plausible, occasionally wrong output.' },
-      { kicker: 'what’s next', head: 'Close the loop on the reply.',
-        body: 'Response triage: when a company answers weeks later, look it up in the Target Tracker and hand the rep a one-page brief covering who this was for, why, and what to know walking into the call.' }
+      { kicker: 'the research', head: 'Research that argues with itself.',
+        body: 'A researcher agent drafts. A verifier checks each claim against the source cited for it, flags mismatches and sends them back to be rewritten until the report passes. An editor then tightens it into clear language and a publisher formats it.',
+        pull: 'A wrong fact handed to a client is worse than moving a few minutes slower.' },
+      { kicker: 'the memory', head: 'One place for what the firm knows.',
+        body: 'Each private-equity client has a profile holding their investment thesis and what they have told us. New notes from calls are folded in, so a change of priority is there the next time someone searches. The team also builds targeted lists from it.' },
+      { kicker: 'what’s next', head: 'Ask it in plain English.',
+        body: 'Move from keyword search to a chat interface over the same data, so a rep can ask which clients would want a given company. A person still decides.' }
     ],
     href: './projects/ai-origination-system.html'
   },
@@ -109,27 +107,27 @@ const PROJECTS = [
     art: './assets/posters/opt-in-rebuild.svg', artType: 'line',
     title: 'The Opt-In Rebuild',
     initial: 'O',
-    kicker: 'Opt-ins from 400K to 15M',
+    kicker: 'Opt-ins from 400K to 16M',
     badge: 'Shipped',
     cat: 'work',
     bg: 'linear-gradient(155deg,#b2622d,#2e2b25)',
-    metric: '400K → 15M opt-ins',
-    blurb: 'Redesigned the customer journey around a clear value exchange and grew marketing opt-ins thirty-seven-fold.',
+    metric: '400K → 16M opt-ins',
+    blurb: 'Redesigned the customer journey around a clear value exchange and grew marketing opt-ins forty-fold.',
     tags: ['Mobile App', 'Growth', 'Customer Journey', 'Adobe Analytics'],
     metrics: [
-      { value: '15M', label: 'marketing opt-ins, up from 400K' },
-      { value: '$15M+', label: 'generated by a single campaign' },
-      { value: '37×', label: 'growth in reachable audience' }
+      { value: '16M', label: 'marketing opt-ins, up from 400K' },
+      { value: '$102M', label: 'generated by the campaign' },
+      { value: '40×', label: 'growth in reachable audience' }
     ],
-    gist: 'Opt-ins were stuck at 400K because the ask came with nothing offered in return. I rebuilt the flow around a clear value exchange, which took opt-ins to 15M. A single campaign to that audience then generated $15M+.',
+    gist: 'Opt-ins were stuck at 400K because the ask came with nothing offered in return. I rebuilt the flow around a clear value exchange, which took opt-ins to 16M. The campaign to that audience has since generated $102M.',
     sections: [
       { kicker: 'the problem', head: 'We were asking before we were offering.',
         body: 'The opt-in sat at a point in the journey where the customer had no reason to say yes, and nothing on the screen told them what they would get for it.' },
       { kicker: 'what changed', head: 'Move the ask. Name the benefit.',
-        body: 'I redesigned the customer-journey flow so the benefit was stated and the ask came at a point where the customer already wanted something. Opt-ins went from 400K to 15M.',
-        pull: 'The 37× came from changing what we offered and when we asked.' },
+        body: 'I redesigned the customer-journey flow so the benefit was stated and the ask came at a point where the customer already wanted something. Opt-ins went from 400K to 16M.',
+        pull: 'The 40× came from changing what we offered and when we asked.' },
       { kicker: 'what it unlocked', head: 'One campaign paid for the work many times over.',
-        body: 'A single campaign to the rebuilt audience generated $15M+. I did not run the campaign. I built the audience that made one that size possible.' }
+        body: 'The campaign to the rebuilt audience has generated $102M. I did not run the campaign. I built the audience that made one that size possible.' }
     ],
     href: null
   },
@@ -363,7 +361,7 @@ const TOOLS = ['Claude Code', 'Copilot CLI', 'Azure DevOps', 'Aha! Roadmaps', 'P
 
 const TIMELINE = [
   { when: '2021 to now',  what: 'Product Owner, Mobile App',
-    detail: 'American Airlines. Product Owner since May 2025, where I grew opt-ins from 400K to 15M and built PO Copilot, now being adopted across the company. Previously Program Manager, Delivery Transformation (Oct 2021 to May 2025), where I led the company-wide Rally migration.' },
+    detail: 'American Airlines. Product Owner since May 2025, where I grew opt-ins from 400K to 16M and built PO Copilot, now being adopted across the company. Previously Program Manager, Delivery Transformation (Oct 2021 to May 2025), where I led the company-wide Rally migration.' },
   { when: '2020 to 2021',  what: 'Project Manager, Vendor Management',
     detail: 'Cotality, formerly CoreLogic. Automated contract visibility and got the org to keep the data clean.' },
   { when: '2011 to 2019',  what: 'Project Manager, Data Analyst',
