@@ -17,7 +17,8 @@ script.js                hero rotation, filters, shelves, modal, scroll-spy
 data/portfolio-data.js   THE CONTENT MODEL — projects, skills, tools, timeline, facts
 projects/                long-form case studies (same dark theatre theme) + case-study.css
 assets/photos/           project imagery used by the case studies
-files/                   resume PDF
+files/                   resume PDF and a workflow guide
+CNAME                    custom domain for GitHub Pages (www.james-teeling.com)
 ```
 
 ## Editing content
@@ -48,3 +49,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>. (Opening `index.html` directly works too — the data
 file is a plain script, not an ES module.)
+
+## Deployment
+
+Pushing to `main` publishes the site through GitHub Pages. The custom domain is set by `CNAME`.
