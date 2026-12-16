@@ -481,7 +481,7 @@ button { font-family: var(--body); }
 .about__para { font-size: 17px; line-height: 1.62; color: var(--ink-body); max-width: 720px; margin: 0 0 14px; }
 
 .timeline {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px;
   margin-top: 44px; max-width: 980px;
 }
 .timeline__item { padding-top: 20px; border-top: 2px solid #f5ead824; }

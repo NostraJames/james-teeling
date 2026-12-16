@@ -361,8 +361,10 @@ const TOOLS = ['Claude Code', 'Copilot CLI', 'Azure DevOps', 'Aha! Roadmaps', 'P
                'GitHub', 'Adobe Analytics', 'Quantum Metrics', 'Excel / VBA', 'Figma', 'Fusion 360'];
 
 const TIMELINE = [
-  { when: '2021 to now',  what: 'Product Owner, Mobile App',
-    detail: 'American Airlines. Product Owner since May 2025, where I grew opt-ins from 400K to 16M and built PO Copilot, now being adopted across the company. Previously Program Manager, Delivery Transformation (Oct 2021 to May 2025), where I led the company-wide Rally migration.' },
+  { when: '2025 to now',  what: 'Product Owner, Mobile App',
+    detail: 'American Airlines. Grew marketing opt-ins from 400K to 16M and built PO Copilot, now being adopted across the company.' },
+  { when: '2021 to 2025', what: 'Program Manager, Delivery Transformation',
+    detail: 'American Airlines. Led the Product Mindset program that moved the company from projects to products: team structures, transition roadmaps, a network of champions and internal DevOps Days. Included the company-wide move from Rally to Aha! and Azure DevOps.' },
   { when: '2020 to 2021',  what: 'Project Manager, Vendor Management',
     detail: 'Cotality, formerly CoreLogic. Automated contract visibility and got the org to keep the data clean.' },
   { when: '2011 to 2019',  what: 'Project Manager, Data Analyst',
