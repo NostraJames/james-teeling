@@ -15,6 +15,9 @@ index.html               the catalogue page (nav, hero, shelves, modal, toolbelt
 styles.css               design tokens + every component
 script.js                hero rotation, filters, shelves, modal, scroll-spy
 data/portfolio-data.js   THE CONTENT MODEL — projects, skills, tools, timeline, facts
+data/active-repos.js     generated list of active GitHub repos (don't edit)
+scripts/                 build_active_repos.py, which generates it
+.github/workflows/       runs that script every 6 hours
 projects/                long-form case studies (same dark theatre theme) + case-study.css
 assets/photos/           project imagery used by the case studies
 files/                   resume PDF and a workflow guide
@@ -40,6 +43,26 @@ object to `PROJECTS`:
 
 `FEATURED` is the hero rotation pool (by id, in order). `CATEGORIES` drives both the
 filter chips and the shelves.
+
+## Active projects
+
+The "Active projects" section lists public repos of `NostraJames` whose latest commit is under
+14 days old, with their README. Forks, archived repos, private repos, this repo and the old app
+site are skipped (`EXCLUDE` in the script). The section hides itself when nothing qualifies.
+
+It refreshes every 6 hours. The workflow commits `data/active-repos.js` to `main` when it changes,
+so `git pull` before working. To refresh now:
+
+```
+gh workflow run active-projects.yml
+```
+
+Anything written in a qualifying repo's README appears on the site.
+
+## Case studies
+
+Keep each under 1,000 words: problem, my role, decisions, result, what I learned.
+Skills in the toolbelt point at a project id through `proof`.
 
 ## Local preview
 

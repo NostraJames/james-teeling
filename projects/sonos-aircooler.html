@@ -62,52 +62,24 @@
 
     <!-- Main Content -->
     <div class="project-content">
-        
-        <!-- Overview Section -->
+
         <section class="content-section">
-            <h2 class="section-title">Overview</h2>
-            <p>The Sonos Cooler project addresses a critical thermal management issue affecting Sonos amplifiers in poorly ventilated environments. Through custom CAD design and engineering, I created a stackable cooling solution that maintains optimal amplifier performance during extended use.</p>
+            <h2 class="section-title">The problem</h2>
+<p>Several Sonos amps in an unventilated utility closet dropped audio after a few hours. The amps had to stay where they were. The common fix was a PC fan balanced on top.</p>
         </section>
 
-        <!-- Problem Statement -->
         <section class="content-section">
-            <h2 class="section-title">Background & Problem</h2>
-            <div class="highlight-box">
-                <h3>Challenge</h3>
-                <p>A user had several Sonos amps installed inside a utility closet with poor ventilation. After hours of usage in their home theater system, the Sonos amps would drop audio levels and perform poorly due to overheating.</p>
-            </div>
-            <p><strong>Goal:</strong> Design and provide a cooling system that will cool the Sonos Amps in the same location and maintain their functionality after hours of usage.</p>
+            <h2 class="section-title">My role</h2>
+<p>Designer and engineer: research, sketch, CAD and print, in two days.</p>
         </section>
 
-        <!-- Research & Discovery -->
         <section class="content-section">
-            <h2 class="section-title">Research & Discovery</h2>
-            <p>Through community research, I found that the most common solution was to place PC fans directly on top of Sonos Amps. However, no official or aftermarket 3D-printable solutions existed that properly addressed the thermal management needs.</p>
-            
-            <h3 class="section-subtitle">Key Findings</h3>
-            <ul>
-                <li><strong>Common DIY Solution:</strong> Users were placing PC fans directly on amps without proper airflow design</li>
-                <li><strong>Market Gap:</strong> No 3D-printable solutions available for stackable cooling systems</li>
-                <li><strong>Stacking Need:</strong> Multiple amps required a stackable solution for space efficiency</li>
+            <h2 class="section-title">Decisions that mattered</h2>
+<ul>
+                <li><strong>Make airflow a path.</strong> A bottom module draws cool air under an amp and a top module exhausts the heat.</li>
+                <li><strong>Two pieces that stack.</strong> The whole rack becomes one wind tunnel.</li>
+                <li><strong>Use off-the-shelf fans</strong> that daisy-chain to share power.</li>
             </ul>
-        </section>
-
-        <!-- Solution Design -->
-        <section class="content-section">
-            <h2 class="section-title">Solution Design</h2>
-            <p>I started with rough hand sketches before moving the concept into Fusion 360. The design prioritized efficient airflow and stackability for multiple Sonos amps.</p>
-            
-            <h3 class="section-subtitle">Design Concept</h3>
-            <p>The solution consists of two modular pieces working together to create a "wind tunnel" effect:</p>
-            <ul>
-                <li><strong>Bottom Module:</strong> Intakes cool air and cools the bottom of the amp, initiating the airflow cycle</li>
-                <li><strong>Top Module:</strong> Exhausts hot air from the amp below while removing accumulated heat from the amp above</li>
-                <li><strong>Stackable Design:</strong> Both modules designed to stack seamlessly for multiple amp configurations</li>
-            </ul>
-
-            <h3 class="section-subtitle">CAD Design</h3>
-            <p>All components were designed in Fusion 360 to ensure precise fit and optimal airflow patterns. The modular design allowed for easy assembly and maintenance.</p>
-            
             <div class="image-gallery" style="display: flex; justify-content: center;">
                 <div class="gallery-item video-gallery-item" style="max-width: 400px;" onclick="openVideoModal('sc_assets/sonoscad.mov')">
                     <video autoplay loop muted playsinline style="width: 100%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer;">
@@ -116,21 +88,6 @@
                     <div class="gallery-caption">3D CAD model showing the modular cooling system design</div>
                 </div>
             </div>
-            
-            <div class="tech-stack">
-                <span class="tech-tag">Fusion 360</span>
-                <span class="tech-tag">CAD Design</span>
-                <span class="tech-tag">3D Printing</span>
-                <span class="tech-tag">Thermal Management</span>
-                <span class="tech-tag">Product Engineering</span>
-            </div>
-        </section>
-
-        <!-- Testing & Prototyping -->
-        <section class="content-section">
-            <h2 class="section-title">Testing Prototype</h2>
-            <p>Two prototypes were fabricated and sent to the user, complete with PC fans that could be daisy-chained for power efficiency.</p>
-            
             <div class="image-gallery" style="display: flex; justify-content: center;">
                 <div class="gallery-item video-gallery-item" style="max-width: 400px;" onclick="openVideoModal('sc_assets/test.mov')">
                     <video autoplay loop muted playsinline style="width: 100%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer;">
@@ -139,35 +96,11 @@
                     <div class="gallery-caption">Prototype testing with PC fans cooling the Sonos amp</div>
                 </div>
             </div>
-            
-            <h3 class="section-subtitle">Results</h3>
-            <p>The solution worked successfully as reported by the user. The modular cooling system effectively maintained thermal stability during extended use sessions.</p>
-            
-            <h3 class="section-subtitle">Refinements</h3>
-            <p><strong>Adjustment Required:</strong> Dimensions needed to be scaled by 1–2mm for easier insertion of the amp. This minor adjustment improved the user experience without compromising the cooling performance.</p>
         </section>
 
-        <!-- Impact -->
         <section class="content-section">
-            <h2 class="section-title">Impact</h2>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">0</div>
-                    <div class="stat-label">Amp Failures Since Install</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">✓</div>
-                    <div class="stat-label">Audio Performance Maintained</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">✓</div>
-                    <div class="stat-label">Temperature Stability</div>
-                </div>
-            </div>
-            
-            <p>The user reported <strong>no amp failures since install</strong>, including during extended use. Audio performance and temperature stayed stable through long sessions, which solved the original problem.</p>
-            
-            <!-- <h3 class="section-subtitle">Final Product</h3> -->
+            <h2 class="section-title">The result</h2>
+<p>The user reported no amp failures since install, including long sessions.</p>
             <div class="prototype-gallery" style="display: flex; justify-content: center;">
                 <div class="prototype-thumbnail" onclick="openModal('sc_assets/final.jpeg')" style="max-width: 400px;">
                     <img src="sc_assets/final.jpeg" alt="Final Sonos Cooler Installation" style="width: 100%; border-radius: 12px;">
@@ -175,15 +108,9 @@
             </div>
         </section>
 
-        <!-- Key Learnings -->
         <section class="content-section">
-            <h2 class="section-title">Key Learnings</h2>
-            <ul>
-                <li><strong>Thermal Management:</strong> Understanding airflow patterns is critical for effective cooling system design</li>
-                <li><strong>Iterative Design:</strong> Small dimensional adjustments (1-2mm) can significantly impact user experience</li>
-                <li><strong>Modular Systems:</strong> Stackable designs provide flexibility for different configurations and use cases</li>
-                <li><strong>Practical Engineering:</strong> Combining off-the-shelf components (PC fans) with custom 3D-printed parts creates cost-effective solutions</li>
-            </ul>
+            <h2 class="section-title">What I learned</h2>
+<p>The first prototype was too tight to slide in. Scaling it up 1&ndash;2&nbsp;mm fixed that without hurting cooling.</p>
         </section>
 
         <!-- Call to Action -->

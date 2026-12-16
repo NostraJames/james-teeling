@@ -335,7 +335,7 @@
             <span class="chip">Python</span>
         </div>
         <div class="metric-tiles">
-            <div class="tile"><div class="tile__value">~5 min</div><div class="tile__label">down from 30–45, now before dev starts</div></div>
+            <div class="tile"><div class="tile__value">~5 min</div><div class="tile__label">analytics intake, down from 30–45</div></div>
             <div class="tile"><div class="tile__value">2-pass</div><div class="tile__label">keyword + semantic rule retrieval</div></div>
             <div class="tile"><div class="tile__value">1 cmd</div><div class="tile__label">setup for a non-technical PO</div></div>
         </div>
@@ -344,56 +344,31 @@
     <!-- Main Content -->
     <div class="project-content">
 
-        <!-- Overview -->
         <section class="content-section">
-            <h2 class="section-title">Overview</h2>
-            <p><strong>PO Copilot</strong> is an agentic AI workflow I built to help myself write better Feature PRDs and User Stories, ask the questions I don't always think to ask myself, generate my analytics intake documents, and post everything straight to Azure DevOps without opening a browser. What started as a personal tool grew, one real problem at a time, into something that also checks drafts against our team's Business Rules and Definition of Ready. My team of Product Owners liked it and started using it, I shared it with our CTIO, and it is now being adopted across American Airlines because I championed it.</p>
-            <div class="principle-banner">
-                <p>"The AI drafts, I approve, then it posts. Nothing reaches the backlog without a human saying so."</p>
-            </div>
+            <h2 class="section-title">The problem</h2>
+<p>I hold myself to writing clear PRDs and user stories, and I was still missing edge cases. Opt-ins for non-US users are one example: keying GDPR rules off location breaks as soon as someone downloads the app in the US and flies home to Europe.</p>
+            <p>Around that sat slow busywork: analytics intake forms, and copying every story once per platform.</p>
         </section>
 
-        <!-- Origin -->
         <section class="content-section">
-            <h2 class="section-title">Origin</h2>
-            <p>I care about writing good PRDs and clear user stories. That's a personal standard, not something anyone assigned me, but even holding myself to it, I'd still miss things.</p>
-            <p>One example that stuck with me: we needed to raise marketing opt-in numbers while staying compliant with GDPR for non-US users. My first instinct was to key off geolocation or IP address, but that falls apart fast. What if someone downloads the app while visiting the US, gets flagged as a US user, then flies home to Europe? Now they're under GDPR, but our system is still treating them like a US person. Add a VPN into the mix while they're in Europe, and it gets messier still. Policy and legal were going to be reviewing this, so I needed to be thorough about every edge case, not just the obvious one.</p>
-            <p>That's the kind of thing I wanted help catching. Not because I couldn't do it myself, but because I know I don't always think of every angle alone, and I wanted to get better at that.</p>
-            <p>I'd been playing with Claude Code on side projects for a while, building small agentic workflows for myself. When I got a Copilot license at work, that was the moment. I could finally build this for real work and actually share it with people, not just experiment on my own time.</p>
-            <p>The one thing I was firm about from the start: I didn't want the AI filling in gaps on its own. I've seen AI hallucinate and take liberties enough times to know that if you let it guess, it will, and it'll sound confident doing it. I learned that if you have it ask clarifying questions instead of assuming, you get a much better result. That became the whole premise of the tool: brain dump first, then let the AI interrogate me instead of the other way around.</p>
+            <h2 class="section-title">My role</h2>
+<p>I built it, for my own work first. Then I championed it: to my team of Product Owners, to our CTIO and across American Airlines.</p>
         </section>
 
-        <!-- Building It -->
         <section class="content-section">
-            <h2 class="section-title">Building It</h2>
-            <p>The first version was just the core workflow: brain dump, then clarifying questions. I'd tell it my goal, my concerns, and my first-pass idea for a solution. On the GDPR example, I'd explain what I wanted, and it would come back with things like: what about people using a VPN for personal privacy, or frequent travelers whose location changes between when they open the app and when a rule needs to apply. The end result followed the standard format: a PRD for Features, and for User Stories, "As a / I want / So that" with Given/When/Then acceptance criteria.</p>
-            <p>Once that was working, I realized my analytics intake was next. It wasn't that I was bad at it, it was that it was tedious enough that I kept putting it off. So I trained the workflow on the templates our analytics team needed and had it generate the actual documents, a feature flow doc and an analytics questions and observation requirements spreadsheet, straight from the same brain dump and conversation.</p>
-            <p>That felt like a good stopping point, but then I thought about how much time I was losing to a different kind of busywork. At the company, a Feature typically breaks into three or four User Stories, and each of those needs to exist once per platform, iOS and Android, each with its own tags for that platform's dev team. So a Feature that started as three or four stories turned into six to eight once you accounted for platforms, all duplicated by hand: copy the story, retitle it, re-tag it, every time. I got Azure DevOps integrated using a PAT and had the workflow post directly and handle the duplication itself. What used to be manual copy-paste for every platform now happens instantly from a single brain dump, I just confirm the content before it posts.</p>
-            <p>Around this time, the team put together a formal Definition of Ready: the things a story needed before a dev could pick it up without having to ask questions, like acceptance criteria, what happens if it fails, design mocks done, analytics done, and a few other categories. I trained the workflow on it. It didn't change the fact that it was still asking questions, but now those questions were aimed at the DoR specifically, grading the draft against it and asking follow-ups to close any gaps, most often around acceptance criteria and failure cases.</p>
-            <p>Then I found out our Business Rules were sitting in an outdated Word document, forty pages of it, and the team needed it migrated to BookStack. I did the migration myself, organizing it into shelves, books, chapters, and pages, then trained the workflow on it so it could check whatever I was drafting against the actual rules and flag anything that conflicted. I also wanted to learn RAG properly, and this was a real problem I could apply it to, which is how I learn best. Building real retrieval also kept the workflow from being token-heavy, since it wasn't dumping the whole document into every conversation. I ended up with two passes:</p>
-            <div class="agent-chain">
-                <span class="agent-node">Fetch</span>
-                <span class="agent-arrow">→</span>
-                <span class="agent-node">Parse</span>
-                <span class="agent-arrow">→</span>
-                <span class="agent-node">Chunk</span>
-                <span class="agent-arrow">→</span>
-                <span class="agent-node">Embed</span>
-                <span class="agent-arrow">→</span>
-                <span class="agent-node">Index</span>
-                <span class="agent-arrow">→</span>
-                <span class="agent-node">Search</span>
-            </div>
-            <p>Keyword search against BookStack's API is the fast first pass. Semantic search is the backup, which matters most for newer POs who don't know the exact wording a rule uses yet, since it's a much better experience than something that only works if you already know the keyword.</p>
-            <p>Last was making it shareable. Not everyone is in the same place with AI, especially CLI tools, and most people aren't familiar with setting up a PAT or an API integration. I knew that if onboarding was hard, it wouldn't matter how good the workflow was, people would drop off before they ever used it. So I built a walkthrough for non-technical setup on both Mac and Windows. The company is large enough that I don't mind personally walking people through it, but self-service had to work too, or adoption would depend entirely on my bandwidth.</p>
+            <h2 class="section-title">Decisions that mattered</h2>
+<ul>
+                <li><strong>The AI asks, it doesn't assume.</strong> A brain dump goes in and clarifying questions come back, one at a time. Gaps become questions, not guesses.</li>
+                <li><strong>Drafts, not actions.</strong> Nothing reaches Azure DevOps until a person says &ldquo;post it&rdquo;.</li>
+                <li><strong>Use the licence we already had.</strong> I built on our Copilot licence. A new vendor or portal would be one more thing to learn and a reason not to adopt.</li>
+                <li><strong>Two flows, two postures.</strong> A Feature is a document to get right, so the AI acts as a sounding board. A story is a commitment a team acts on, so it ends in a pass/fail Definition of Ready grade.</li>
+                <li><strong>Self-service setup.</strong> A guided walkthrough for non-technical people on Mac and Windows, so adoption didn't depend on my time.</li>
+            </ul>
         </section>
 
-        <!-- How it works today -->
         <section class="content-section">
-            <h2 class="section-title">How It Works Today</h2>
-            <p>Two paths through the system now, depending on whether I'm framing a broad initiative or a scoped piece of work. Both start with a plain-English brain dump, both get interrupted by the same two safety nets, and both converge on the same human gate.</p>
-
-            <div class="flow-diagram">
+            <h2 class="section-title">How it works</h2>
+<div class="flow-diagram">
 
                 <div class="flow-node">
                     <span class="node-label">Starting point</span>
@@ -479,64 +454,23 @@
                 </div>
 
             </div>
-
-            <p>Two details in that diagram carry most of the intent behind it. The Feature flow deliberately <em>isn't</em> a gated checklist. A Feature is a document to get right, so the AI plays sounding board instead of gatekeeper. The User Story flow is the opposite, it ends in a pass/fail grade, because a story is a commitment a team will act on. Same system, two different postures, chosen per artifact.</p>
+            <p>Business Rules were a forty-page Word document. I moved them into BookStack and built retrieval over them: keyword search first, then semantic search for people who don't yet know a rule's exact wording.</p>
         </section>
 
-        <!-- Design Principles -->
         <section class="content-section">
-            <h2 class="section-title">Design Principles</h2>
-            <p>A few rules I held myself to, deliberately, from early on:</p>
-            <ul>
-                <li><strong>Make me think, don't think for me.</strong> The whole point was to ask me questions that made me consider the feature or solution more carefully, not to do the brain work for me. That's my job. The AI's job is to automate the tedious parts and help me think, not replace the thinking.</li>
-                <li><strong>Never let it assume.</strong> If I hadn't said it, the AI didn't get to invent it. Gaps became questions, not guesses.</li>
-                <li><strong>Drafts, not actions.</strong> This was a decision from the start: the AI drafts, I approve, then it posts. It never touches Azure DevOps on its own.</li>
-                <li><strong>Use what people already have.</strong> I built this on our existing Copilot license instead of a new vendor or a separate tool. A new portal in a new space is just another thing people have to learn, and it wouldn't get adopted. This way, everyone's building AI fluency on the same tool they already have access to.</li>
-                <li><strong>Keep it simple enough to prove itself.</strong> I know I have a tendency to over-engineer things, and I was conscious about not letting that happen here, because adoption depended on it. Credentials are handled through system environment variables instead of pasting keys into a terminal or chat window, both for security and to teach people the right way to do it. Beyond that, I stayed away from anything fancier than it needed to be. Something simple that works and proves its value beats something impressive that never gets used.</li>
+            <h2 class="section-title">The result</h2>
+<ul>
+                <li>My team of Product Owners adopted it, the CTIO shared it with several IT leaders, and it is now being adopted across American Airlines.</li>
+                <li>Analytics intake fell from about 30&ndash;45 minutes to about 5.</li>
+                <li>Stories arrive at refinement more complete, with fewer gaps for developers to fill.</li>
             </ul>
+            <p>Early resistance was the usual reaction to &ldquo;another tool&rdquo;. It faded once people saw the output. Analytics intake is the only time saving I have measured.</p>
         </section>
 
-        <!-- Rollout & Adoption -->
         <section class="content-section">
-            <h2 class="section-title">Rollout &amp; Adoption</h2>
-            <p>I used it myself for a while before showing it to anyone else. The first person I brought it to was a Product Owner on the mobile app team. I led with the two things I knew hit the biggest pain points for POs, business rules and analytics form generation, and once she saw those, she wanted to see the full workflow. My team of Product Owners liked it and adopted it.</p>
-            <p>I then sent our CTIO an email with a link to the repo, which has a full writeup of what the workflow does and how it works. He was impressed enough to share it with several IT leaders. The company's Dojo, the internal program where teams build product mindset and technical skills, mostly runs developer-facing AI tooling, and nothing in it had been built for Product Owners, so this was new territory for them.</p>
-            <p>It is now being adopted across American Airlines, and that happened because I championed it.</p>
-        </section>
-
-        <!-- Impact -->
-        <section class="content-section">
-            <h2 class="section-title">Impact &amp; Reception</h2>
-            <p>There was some initial resistance, mostly the usual reaction to "another tool" and a little intimidation about using AI this directly. That faded once people actually saw what it produced: Features and Stories posted straight to ADO without opening a browser, Business Rules referenced and updated the same way, and analytics forms generated without anyone touching a Word doc or spreadsheet by hand. The analytics piece got the loudest reaction, more than one person's response to no longer having to build those forms manually was a straight "thank you."</p>
-            <p>Devs have noticed the difference too. Stories are more complete going into refinement, and there's less of them filling in gaps or taking their own liberties with a story that was underspecified to begin with.</p>
-            <p>Analytics intake is the one place I have a real number: roughly 30–45 minutes of manual form-building down to about 5. Business Rules referencing and updating doesn't have a clean time estimate attached to it, but making that process this much easier has made it something people actually do, instead of something that gets skipped.</p>
-        </section>
-
-        <!-- Tech stack -->
-        <section class="content-section">
-            <h2 class="section-title">Tech &amp; Approach</h2>
-            <div class="tech-stack">
-                <span class="tech-tag">Agentic AI Workflow</span>
-                <span class="tech-tag">Retrieval-Augmented Generation</span>
-                <span class="tech-tag">Vector Embeddings</span>
-                <span class="tech-tag">SQLite Vector Index</span>
-                <span class="tech-tag">Azure DevOps REST API</span>
-                <span class="tech-tag">BookStack API Integration</span>
-                <span class="tech-tag">Python · numpy · openpyxl · python-docx</span>
-                <span class="tech-tag">Prompt / Context Engineering</span>
-                <span class="tech-tag">Human-in-the-Loop Design</span>
-                <span class="tech-tag">Git-Based PR Workflow</span>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section class="content-section">
-            <h2 class="section-title">What This Sharpened</h2>
-            <p>Technically, this was the most hands-on I've been: building a functional RAG pipeline, wiring up multiple integrations, and structuring sub-agents into an actual agentic workflow instead of a single prompt. I got to see all of it produce something my team actually uses.</p>
-            <p>It also changed how I think about the tedious parts of my own job. Busywork is what stops me from thinking creatively in the first place, until it becomes the problem I get to solve instead of the thing slowing me down.</p>
-            <p>If I'd known from the start everything this would eventually become, I probably would have written that first prompt differently. But that's what building a product actually looks like: start small, and let each new problem you run into tell you what to build next.</p>
-            <p>The clearest lesson was about building for other people versus building for myself. If I'd only ever built this for me, I wouldn't have bothered making it friendly to a wider range of people, and I definitely wouldn't have cared about a simple onboarding process the AI walks a new user through. Knowing it was going to be shared changed the decisions I made along the way, not just the finished product.</p>
-            <p>The thing I want someone reading this to take away: I notice problems and build solutions people actually adopt, because I design with the user in mind, not just the outcome I want.</p>
+            <h2 class="section-title">What I learned</h2>
+<p>Building for other people is a different job from building for yourself. Knowing it would be shared changed the onboarding, the simplicity and what I left out.</p>
+            <div class="tech-stack"><span class="tech-tag">Agentic AI Workflow</span><span class="tech-tag">RAG</span><span class="tech-tag">Vector Embeddings</span><span class="tech-tag">SQLite Vector Index</span><span class="tech-tag">Azure DevOps REST API</span><span class="tech-tag">BookStack API</span><span class="tech-tag">Python</span><span class="tech-tag">Human-in-the-Loop</span></div>
         </section>
 
         <!-- Call to Action -->

@@ -317,19 +317,27 @@
     upnext.setAttribute('data-id', nx.id);
   }
 
-  function openModal(id) {
-    var p = byId[id];
-    if (!p) return;
+  function showModal(view) {
     if (!state.currentId) lastFocused = document.activeElement;
-    state.currentId = id;
-    renderModal(p);
+    state.currentId = view.id;
+    view.render();
     modal.hidden = false;
     document.body.classList.add('modal-open');
     modal.scrollTop = 0;
     syncHero();   /* not stopHero(): the pause state must stay in sync, or
                      closing the modal won't restart the rotation */
-    history.replaceState(null, '', '#/work/' + id);
+    history.replaceState(null, '', view.hash);
     $('#modalClose').focus();
+  }
+
+  function openModal(id) {
+    var p = byId[id];
+    if (!p) return;
+    showModal({
+      id: id,
+      hash: '#/work/' + id,
+      render: function () { modal.classList.remove('modal--repo'); renderModal(p); }
+    });
   }
 
   function closeModal() {
@@ -370,11 +378,12 @@
 
   function renderLists() {
     $('#skills').innerHTML = SKILLS.map(function (s) {
-      return '<div class="skill">' +
-        '<div class="skill__head"><span class="skill__name">' + esc(s.name) + '</span>' +
-        '<span class="skill__note">' + esc(s.note) + '</span></div>' +
-        '<div class="skill__track"><div class="skill__bar" data-pct="' + s.pct + '"></div></div>' +
-      '</div>';
+      var p = byId[s.proof];
+      return '<button type="button" class="skill" data-id="' + p.id + '">' +
+        '<span class="skill__head"><span class="skill__name">' + esc(s.name) + '</span>' +
+        '<span class="skill__note">' + esc(s.note) + '</span></span>' +
+        '<span class="skill__proof">' + esc(p.title) + ' ' + icon('arrow-up-right', 12) + '</span>' +
+      '</button>';
     }).join('');
 
     $('#tools').innerHTML = TOOLS.map(function (t) {
@@ -395,17 +404,80 @@
     }).join('');
   }
 
-  function animateSkills() {
-    var bars = $$('.skill__bar');
-    var fill = function () { bars.forEach(function (b) { b.style.width = b.getAttribute('data-pct') + '%'; }); };
-    if (reduceMotion || !('IntersectionObserver' in window)) { fill(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { fill(); io.disconnect(); }
-      });
-    }, { threshold: 0.25 });
-    io.observe($('#toolbelt'));
+  $('#skills').addEventListener('click', function (e) {
+    var btn = e.target.closest('.skill');
+    if (btn) openModal(btn.getAttribute('data-id'));
+  });
+
+  /* ------------------------------------------------- active projects (GitHub) */
+
+  /* data/active-repos.js is rebuilt by a GitHub Action. Re-check the age here
+     too, so a stalled Action never shows old work as active. */
+  var repoByName = {};
+  var activeRepos = (window.ACTIVE_REPOS || []).filter(function (r) {
+    return Date.now() - Date.parse(r.updated) < 14 * 864e5;
+  });
+  activeRepos.forEach(function (r) { repoByName[r.name] = r; });
+
+  function ago(iso) {
+    var days = Math.floor((Date.now() - Date.parse(iso)) / 864e5);
+    return days < 1 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
   }
+
+  function repoCover(r) {
+    return r.cover ? "url('" + encodeURI(r.cover).replace(/'/g, '%27') + "')"
+                   : 'linear-gradient(155deg,#56633f,#201e1d)';
+  }
+
+  function renderActive() {
+    if (!activeRepos.length) return;
+    $('#active').hidden = false;
+    $('#navActive').hidden = false;
+    $('#activeGrid').innerHTML = activeRepos.map(function (r) {
+      return '<button type="button" class="repo" data-repo="' + esc(r.name) + '">' +
+        '<span class="repo__cover" style="background-image:' + esc(repoCover(r)) + '">' +
+          (r.cover ? '' : '<span class="repo__glyph" aria-hidden="true">' + esc(r.title.charAt(0)) + '</span>') +
+        '</span>' +
+        '<span class="repo__body">' +
+          '<span class="repo__name">' + esc(r.title) + '</span>' +
+          '<span class="repo__blurb">' + esc(r.blurb) + '</span>' +
+          '<span class="repo__meta">' +
+            (r.language ? '<span class="repo__lang">' + esc(r.language) + '</span>' : '') +
+            '<span>updated ' + ago(r.updated) + '</span>' +
+          '</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function openRepo(name) {
+    var r = repoByName[name];
+    if (!r) return;
+    showModal({
+      hash: '#/repo/' + encodeURIComponent(name),
+      id: 'repo:' + name,
+      render: function () {
+        modal.classList.add('modal--repo');
+        mArt.style.backgroundImage = 'linear-gradient(155deg,#56633f,#201e1d)';
+        mArt.className = 'modal__art';
+        mGlyph.textContent = r.title.charAt(0);
+        mKicker.textContent = 'updated ' + ago(r.updated);
+        mTitle.textContent = r.title;
+        mTags.innerHTML = r.language ? '<span class="chip">' + esc(r.language) + '</span>' : '';
+        mMetrics.innerHTML = '';
+        mGist.textContent = '';
+        /* HTML rendered and sanitised by GitHub at build time */
+        mSecs.innerHTML = '<div class="readme">' + r.readme + '</div>';
+        mLinks.innerHTML = '<a class="btn-play" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">View on GitHub ' +
+          icon('arrow-up-right', 14) + '</a>';
+      }
+    });
+  }
+
+  $('#activeGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('.repo');
+    if (btn) openRepo(btn.getAttribute('data-repo'));
+  });
 
   /* ------------------------------------------------------------------- nav */
 
@@ -425,7 +497,7 @@
   });
 
   function scrollSpy() {
-    var sections = ['work', 'toolbelt', 'about', 'contact'];
+    var sections = ['work', 'active', 'toolbelt', 'about', 'contact'];
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -448,12 +520,14 @@
   renderHero();
   renderShelves();
   renderLists();
-  animateSkills();
+  renderActive();
   scrollSpy();
   startHero();
 
   var m = /^#\/work\/(.+)$/.exec(location.hash);
   if (m && byId[m[1]]) openModal(m[1]);
+  var rm = /^#\/repo\/(.+)$/.exec(location.hash);
+  if (rm) openRepo(decodeURIComponent(rm[1]));
 
   window.addEventListener('resize', function () { $$('.track').forEach(updateScrubs); });
 })();

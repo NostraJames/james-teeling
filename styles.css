@@ -449,12 +449,6 @@ button { font-family: var(--body); }
 .skill__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; gap: 16px; }
 .skill__name { font-size: 15px; }
 .skill__note { font-size: 12.5px; color: var(--ink-faint); text-align: right; }
-.skill__track { height: 8px; border-radius: 999px; background: #f5ead81c; overflow: hidden; }
-.skill__bar {
-  height: 100%; width: 0; border-radius: 999px;
-  background: linear-gradient(90deg, #8fa073, var(--accent));
-  transition: width 1s cubic-bezier(.2,.7,.3,1);
-}
 
 .toolbelt__side { display: flex; flex-direction: column; gap: 18px; padding-top: 52px; }
 .panel { padding: 26px; border-radius: 28px; background: var(--surface); border: 1px solid var(--hairline); }
@@ -631,6 +625,51 @@ button { font-family: var(--body); }
   .card:hover, .card:focus-visible { transform: none; }
   .contact-card:hover { transform: none; }
   .track { scroll-behavior: auto; }
-  .skill__bar { transition: none; }
   /* the progress tick still reads as a timer — keep it, just without easing */
 }
+
+/* ---------------------------------------------------------------- skill receipts */
+button.skill {
+  display: block; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  background: none; border: 0; border-bottom: 1px solid var(--hairline); padding: 0 0 12px;
+}
+.skill__proof { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; color: var(--sage); }
+button.skill:hover .skill__proof { color: var(--accent-light); }
+
+/* ---------------------------------------------------------------- active projects */
+.active { padding: 56px var(--gutter) 40px; scroll-margin-top: 80px; }
+.active[hidden], .nav__links a[hidden] { display: none; }
+.active__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+.repo {
+  display: flex; flex-direction: column; text-align: left; padding: 0; cursor: pointer; overflow: hidden;
+  font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.repo:hover, .repo:focus-visible { transform: translateY(-4px); border-color: var(--accent); }
+.repo__cover { display: block; position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: top center; overflow: hidden; }
+.repo__glyph { position: absolute; right: 8px; bottom: -34px; font-family: var(--display); font-size: 150px; line-height: 1; color: #f5ead81f; }
+.repo__body, .repo__name, .repo__blurb { display: block; }
+.repo__body { padding: 16px 18px 18px; }
+.repo__name { font-family: var(--display); font-size: 19px; color: var(--ink); }
+.repo__blurb {
+  margin-top: 6px; font-size: 13px; line-height: 1.55; color: var(--ink-body);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.repo__meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 12px; color: var(--ink-muted); }
+.repo__lang { color: var(--sage); }
+
+.modal--repo .gist, .modal--repo .upnext, .modal--repo .metric-tiles { display: none; }
+.readme { color: var(--ink-soft); font-size: 15px; line-height: 1.65; overflow-wrap: break-word; min-width: 0; }
+.readme h1, .readme h2, .readme h3, .readme h4 { font-family: var(--display); font-weight: 400; color: var(--ink); line-height: 1.2; margin: 26px 0 10px; }
+.readme h2 { font-size: 24px; } .readme h3 { font-size: 19px; color: var(--accent-light); }
+.readme p, .readme ul, .readme ol, .readme pre, .readme table, .readme blockquote { margin: 0 0 14px; }
+.readme ul, .readme ol { padding-left: 1.3rem; }
+.readme a { color: var(--accent-hover); }
+.readme .anchor { display: none; }
+.readme img { max-width: 100%; height: auto; border-radius: 14px; }
+.readme code { background: #f5ead814; border-radius: 6px; padding: 1px 5px; font-size: .9em; }
+.readme pre { background: #151413; border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 16px; overflow-x: auto; }
+.readme pre code { background: none; padding: 0; }
+.readme table { display: block; overflow-x: auto; border-collapse: collapse; }
+.readme th, .readme td { border: 1px solid var(--hairline); padding: 7px 11px; text-align: left; }
+.readme blockquote { border-left: 3px solid var(--accent); padding-left: 14px; color: var(--ink-body); }

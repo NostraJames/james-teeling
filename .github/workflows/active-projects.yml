@@ -1,0 +1,37 @@
+name: Refresh active projects
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/build_active_repos.py, .github/workflows/active-projects.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: active-projects
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/build_active_repos.py
+      - name: Publish if anything changed
+        run: |
+          git add data/active-repos.js
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh active projects from GitHub"
+          git push
+          # Pushes made with the workflow token don't trigger a Pages build.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

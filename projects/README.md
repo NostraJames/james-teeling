@@ -16,56 +16,17 @@ projects/
 └── README.md                  # This file
 ```
 
-## Case Study Template Sections
+## Case Study Sections
 
-Each case study page includes the following sections (with placeholder content):
+Keep each page under 1,000 words, in this order:
 
-1. **Hero Section**
-   - Project category/type
-   - Project title
-   - Subtitle/tagline
-   - Metadata (role, timeline, platform)
+1. The problem
+2. My role
+3. Decisions that mattered
+4. The result
+5. What I learned
 
-2. **Overview**
-   - Brief project description
-   - Target users and value proposition
-
-3. **Problem Statement**
-   - User pain points
-   - Challenges addressed
-   - Gaps in existing solutions
-
-4. **Research & Discovery** (if applicable)
-   - User research methodology
-   - Key insights
-   - Market analysis
-
-5. **Solution**
-   - How your project solves the problem
-   - Core features
-   - Screenshots/images
-
-6. **Development/Design Process**
-   - Methodology used
-   - Technical approach
-   - Iterations and testing
-   - Technologies used
-
-7. **Results & Impact**
-   - Measurable outcomes (stats cards)
-   - User feedback
-   - Success metrics
-
-8. **Key Learnings**
-   - What you learned from the project
-   - Skills developed
-
-9. **Future Roadmap** (optional)
-   - Planned improvements
-   - Next steps
-
-10. **Call to Action**
-    - Links to live project, GitHub, etc.
+Hero, metric tiles and media sit around these.
 
 ## How to Edit
 

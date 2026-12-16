@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Teeling | Product Owner who builds</title>
-    <meta name="description" content="James Teeling, hands-on Product Owner. Agentic AI workflows, RAG systems, data pipelines and shipped mobile apps. American Airlines, Cotality, Affirmity.">
-    <meta property="og:title" content="James Teeling | Product Owner who builds">
+    <title>James Teeling | Product Manager who builds</title>
+    <meta name="description" content="James Teeling, hands-on Product Manager. Growth, agentic AI workflows, RAG systems, data pipelines and shipped mobile apps. American Airlines, Cotality, Affirmity.">
+    <meta property="og:title" content="James Teeling | Product Manager who builds">
     <meta property="og:description" content="Agentic AI workflows, RAG systems, data pipelines and shipped mobile apps. Ten-plus years turning ambiguous problems into shipped product.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.james-teeling.com/">
@@ -36,6 +36,7 @@
     <a class="wordmark" href="#top">JAMES TEELING</a>
     <nav class="nav__links" id="navLinks" aria-label="Sections">
       <a href="#work">Work</a>
+      <a href="#active" id="navActive" hidden>Active</a>
       <a href="#toolbelt">Toolbelt</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -83,19 +84,27 @@
 
 <!-- ============================================================ work -->
 <main class="work" id="work">
-  <h1 class="visually-hidden">James Teeling | Product Owner who builds</h1>
+  <h1 class="visually-hidden">James Teeling | Product Manager who builds</h1>
   <h2 class="visually-hidden">Work</h2>
   <div class="filters" id="filters" role="group" aria-label="Filter work by category"></div>
   <div id="shelves"></div>
 </main>
+
+<!-- ============================================================ active projects (from GitHub) -->
+<section class="active" id="active" aria-labelledby="activeTitle" hidden>
+  <p class="eyebrow-sage--lg">now in production</p>
+  <h2 class="display-46" id="activeTitle">Active projects</h2>
+  <p class="lede">Public GitHub repos I've committed to in the last two weeks. Open one to read its README.</p>
+  <div class="active__grid" id="activeGrid"></div>
+</section>
 
 <!-- ============================================================ toolbelt -->
 <section class="toolbelt" id="toolbelt">
   <div class="toolbelt__grid">
     <div>
       <p class="eyebrow-sage--lg">the toolbelt</p>
-      <h2 class="display-46">Honest ratings,<br>slightly generous.</h2>
-      <p class="lede">Self-reported, like everyone's. The interesting column is the note on the right.</p>
+      <h2 class="display-46">What I do,<br>and the receipts.</h2>
+      <p class="lede">No self-scoring. Each one opens the project that backs it up.</p>
       <div class="skills" id="skills"></div>
     </div>
     <div class="toolbelt__side">
@@ -120,7 +129,7 @@
     <div>
       <p class="eyebrow-accent">about</p>
       <h2 class="about__name">James Teeling</h2>
-      <p class="about__role">Hands-on Product Owner: solution designer, innovator, builder.</p>
+      <p class="about__role">Product Manager who builds: solution designer, innovator.</p>
       <p class="about__para">I pair product strategy and customer discovery with the technical depth to build the thing myself: agentic AI workflows, RAG systems, data pipelines and mobile apps that reach real users. Ten-plus years turning ambiguous problems into shipped product at American Airlines, Cotality and Affirmity, alongside a portfolio of independent builds ranging from a published App Store release to a multi-agent M&amp;A research system.</p>
       <p class="about__para">I'm driven by curiosity and growth. The most rewarding part of my career has been constantly learning, solving new problems, and applying those lessons in meaningful ways. I bring energy, strong values and a people-first approach to every team I join. The best outcomes come from transparency, honest collaboration, and a culture that balances positivity with focus when it's time to deliver.</p>
       <div class="timeline" id="timeline"></div>
@@ -204,6 +213,7 @@
 </div>
 
 <script src="data/portfolio-data.js"></script>
+<script src="data/active-repos.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -64,105 +64,36 @@
 
     <!-- Main Content -->
     <div class="project-content">
-        
-        <!-- Overview Section -->
+
         <section class="content-section">
-            <h2 class="section-title">Overview</h2>
-            <p>Bike geometry is changing as we get more advanced about building bikes. Like shoes, a size 9 with one company isn't the same as a size 9 in another. The Bike Fit Calculator uses the Rider Area Distance (RAD) measurement system to match riders with bikes that truly fit them, regardless of manufacturer or nominal size label.</p>
+            <h2 class="section-title">The problem</h2>
+<p>A Medium from one bike maker doesn't fit like a Medium from another, and in Texas there is nowhere to demo. Buying a mountain bike meant guessing.</p>
         </section>
 
-        <!-- Problem Statement -->
         <section class="content-section">
-            <h2 class="section-title">The Problem</h2>
-            <div class="highlight-box">
-                <h3>Challenge</h3>
-                <p>Bike geometry is changing: Mediums don't fit like they used to. Like shoes, you have to wear them to know if they fit. If you live in Texas, where mountain biking is not a major recreation, demoing bikes is hard to come by.</p>
-            </div>
-            
-            <h3 class="section-subtitle">Key Industry Standards</h3>
-            <ul>
-                <li><strong>Geometry Charts:</strong> All bike manufacturers list geometry charts on their website for all sizes and all bikes</li>
-                <li><strong>RAD Measurement:</strong> A mountain bike coach developed the Rider Area Distance (RAD) measurement on a bike and a person</li>
-                <li><strong>Matching Principle:</strong> A rider has a RAD measurement, a bike has a RAD measurement - those two measurements should equal: <code>RAD(Rider) = RAD(Bike)</code></li>
+            <h2 class="section-title">My role</h2>
+<p>Engineer and product owner, over four months. I was new to Python.</p>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">Decisions that mattered</h2>
+<ul>
+                <li><strong>Match on one number.</strong> Rider Area Distance (RAD) is measured on both bike and rider. When they match, the bike fits.</li>
+                <li><strong>Get permission first.</strong> RAD belongs to a mountain bike coach, so I got his approval and worked with him.</li>
+                <li><strong>Grow it in steps.</strong> A script, then modular functions, then an AWS Lambda behind a web front end.</li>
+                <li><strong>Solve the data problem.</strong> A database riders could add to, plus a script that pulled manufacturers' geometry charts.</li>
             </ul>
         </section>
 
-        <!-- Solution -->
         <section class="content-section">
-            <h2 class="section-title">Vision & Solution</h2>
-            <p>Build a bike fit calculator with a database where people can type in their RAD number and retrieve all the bikes and their sizes and setups (handlebar widths, stem lengths, etc.) that would fit that rider. This could be used by bike shops and individuals alike to find the right bike for the rider.</p>
-            
-            <h3 class="section-subtitle">Key Challenge</h3>
-            <ul>
-                <li><strong>Intellectual Property:</strong> RAD was intellectual property of the mountain bike coach, and I needed to get approval and work with him to achieve this vision</li>
-                <li><strong>Learning Curve:</strong> I was new to Python, but this was a great inspirational project to learn</li>
-            </ul>
+            <h2 class="section-title">The result</h2>
+<p>A friend and I bought bikes using it, without long test rides. Both fit.</p>
         </section>
 
-        <!-- Development Process -->
         <section class="content-section">
-            <h2 class="section-title">Development Process</h2>
-            
-            <h3 class="section-subtitle">MVP: Python Script</h3>
-            <p>Designed a Python script that contained all the formulas and had input values for bike geometry to calculate a RAD number.</p>
-            
-            <h3 class="section-subtitle">Phase 2: Modular Functions</h3>
-            <p>Script was broken down into several functions for better maintainability and reusability.</p>
-            
-            <h3 class="section-subtitle">Phase 3: Serverless Architecture</h3>
-            <p>Converted the script into a serverless Lambda function in AWS for scalability and cost-efficiency.</p>
-            
-            <h3 class="section-subtitle">Additional Development</h3>
-            <ul>
-                <li><strong>Database Implementation:</strong> Built a database so users could also contribute to the collection of data</li>
-                <li><strong>Frontend Integration:</strong> Created a front-end that fed from a GitHub repo and sent API calls to Lambda code</li>
-                <li><strong>Automation Script:</strong> Built an automation script to pull several bike geo-charts and plug them into the front end to contribute to the database build</li>
-            </ul>
-            
-            <div class="tech-stack">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">AWS Lambda</span>
-                <span class="tech-tag">AWS</span>
-                <span class="tech-tag">JSON</span>
-                <span class="tech-tag">API</span>
-                <span class="tech-tag">GitHub</span>
-                <span class="tech-tag">Serverless</span>
-            </div>
-        </section>
-
-
-        <!-- Results -->
-        <section class="content-section">
-            <h2 class="section-title">Impact</h2>
-            <p>A friend and I used this to purchase our next bikes with <strong>size-fit success</strong>. Both bikes fit, and we did not need extensive test rides to find that out.</p>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">✓</div>
-                    <div class="stat-label">Successful Bike Purchases</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">2 of 2</div>
-                    <div class="stat-label">Bikes Bought, Both Fit</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">Serverless</div>
-                    <div class="stat-label">AWS Architecture</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Key Learnings -->
-        <section class="content-section">
-            <h2 class="section-title">Key Learnings</h2>
-            <ul>
-                <li><strong>Python Development:</strong> Learned Python from scratch through a practical, meaningful project</li>
-                <li><strong>Serverless Architecture:</strong> Gained experience with AWS Lambda and serverless computing patterns</li>
-                <li><strong>API Development:</strong> Built and integrated API calls between frontend and backend services</li>
-                <li><strong>Data Automation:</strong> Created scripts to automate data collection and database population</li>
-                <li><strong>IP Collaboration:</strong> Worked with intellectual property holders to bring a vision to life</li>
-                <li><strong>Bike Geometry Understanding:</strong> Deep dive into bike geometry standards and RAD measurement system</li>
-            </ul>
+            <h2 class="section-title">What I learned</h2>
+<p>A real problem was the fastest way to learn Python, serverless and APIs, and working with the owner of an idea is product work as much as code.</p>
+            <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">AWS Lambda</span><span class="tech-tag">Flask</span><span class="tech-tag">Serverless</span><span class="tech-tag">JSON</span><span class="tech-tag">API</span></div>
         </section>
 
         <!-- Call to Action -->

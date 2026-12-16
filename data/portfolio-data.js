@@ -3,104 +3,15 @@
    without a build step. Ported from the Builder Portfolio design handoff. */
 
 const CATEGORIES = [
-  { key: 'ai',    label: 'AI & Agentic',    title: 'AI systems, designed and built' },
   { key: 'work',  label: 'Shipped at Scale', title: 'Shipped at scale' },
+  { key: 'ai',    label: 'AI & Agentic',    title: 'AI systems, designed and built' },
   { key: 'built', label: 'Built by Hand',    title: 'Built with my own hands' }
 ];
 
 /* Hero rotation pool, editorially chosen, in order. */
-const FEATURED = ['po-copilot', 'opt-in-rebuild', 'full-squish'];
+const FEATURED = ['opt-in-rebuild', 'po-copilot', 'full-squish'];
 
 const PROJECTS = [
-  /* ---------------------------------------------------------------- AI & Agentic */
-  {
-    id: 'po-copilot',
-    art: './assets/posters/po-copilot.svg', artType: 'line',
-    title: 'PO Copilot',
-    initial: 'P',
-    kicker: 'Built for me. Adopted by the team.',
-    badge: 'Shipped',
-    cat: 'ai',
-    bg: 'linear-gradient(155deg,#b2622d,#402310)',
-    metric: '30–45 min of intake moved ahead of dev',
-    blurb: 'A personal AI workflow for writing better PRDs and stories. My team of Product Owners adopted it, and it is now being adopted across American Airlines.',
-    tags: ['Agentic Workflow', 'RAG', 'Vector Embeddings', 'Azure DevOps API', 'Python'],
-    metrics: [
-      { value: '~5 min', label: 'down from 30–45, now before dev starts' },
-      { value: '2-pass', label: 'keyword + semantic rule retrieval' },
-      { value: '1 cmd', label: 'setup for a non-technical PO' }
-    ],
-    gist: 'I built PO Copilot to help myself write better Feature PRDs and User Stories and catch edge cases I don\'t always think of alone. It grew, one real problem at a time, into a tool that also generates my analytics intake documents, posts straight to Azure DevOps, and checks drafts against our team\'s Business Rules and Definition of Ready. My team of Product Owners adopted it, I shared it with our CTIO, and it is now being adopted across American Airlines because I championed it.',
-    sections: [
-      { kicker: 'the origin', head: 'I wanted the AI to question me, not guess for me.',
-        body: 'I write good PRDs, but I don\'t always catch every edge case alone. I didn\'t want AI filling gaps with assumptions, so I built a workflow that interrogates my brain dump instead of the other way around.' },
-      { kicker: 'how it grew', head: 'One problem kept leading to the next.',
-        body: 'Analytics intake, Azure DevOps posting and platform duplication, Definition of Ready grading, a Business Rules migration into BookStack with real RAG on top. Each piece got added because I hit the next real need, not because I planned it upfront.' },
-      { kicker: 'the principles', head: 'AI drafts, I approve, then it posts.',
-        body: 'Nothing reaches the backlog without me saying so. I also stayed on our existing Copilot license instead of a new vendor, and kept the build simple on purpose, since adoption depended on it, not on how impressive it looked.',
-        pull: 'Something simple that works and proves its value beats something impressive that never gets used.' },
-      { kicker: 'the reception', head: 'Adoption was the real signal.',
-        body: 'It started with me, then one PO on mobile, then my team of Product Owners. I shared it with our CTIO, and it is now being adopted across the company because I championed it.' }
-    ],
-    href: './projects/po-copilot.html'
-  },
-  {
-    id: 'ma-origination',
-    art: './assets/posters/ma-origination.svg', artType: 'line',
-    title: 'M&A Research',
-    initial: 'M',
-    kicker: 'Industry research that checks its own work',
-    badge: 'Shipped',
-    cat: 'ai',
-    bg: 'linear-gradient(155deg,#645c50,#2e2b25)',
-    metric: 'Every claim checked against its source',
-    blurb: 'A research workflow that verifies and corrects itself and explains an industry in plain language, plus one home for every client’s investment thesis.',
-    tags: ['Multi-Agent Orchestration', 'Claude Code', 'Verification Loop', 'Human-in-the-Loop', 'Python'],
-    metrics: [
-      { value: '4', label: 'agent relay: research → verify → edit → publish' },
-      { value: '45–60', label: 'minutes to a sourced industry report' },
-      { value: '1', label: 'central home for client theses and notes' }
-    ],
-    gist: 'We needed to understand an industry before talking to anyone in it, and what we knew about our clients lived in people’s heads. I built a research workflow that validates and corrects its own findings, and one searchable place for client theses and conversation notes. It is in use at the firm. AI drafts, humans decide.',
-    sections: [
-      { kicker: 'the research', head: 'Research that argues with itself.',
-        body: 'A researcher agent drafts. A verifier checks each claim against the source cited for it, flags mismatches and sends them back to be rewritten until the report passes. An editor then tightens it into clear language and a publisher formats it.',
-        pull: 'A wrong fact handed to a client is worse than moving a few minutes slower.' },
-      { kicker: 'the memory', head: 'One place for what the firm knows.',
-        body: 'Each private-equity client has a profile holding their investment thesis and what they have told us. New notes from calls are folded in, so a change of priority is there the next time someone searches. The team also builds targeted lists from it.' },
-      { kicker: 'what’s next', head: 'Ask it in plain English.',
-        body: 'Move from keyword search to a chat interface over the same data, so a rep can ask which clients would want a given company. A person still decides.' }
-    ],
-    href: './projects/ai-origination-system.html'
-  },
-  {
-    id: 'voice-of-customer',
-    art: './assets/posters/voice-of-customer.svg', artType: 'line',
-    title: 'Voice of Customer',
-    initial: 'V',
-    kicker: 'Thousands of comments, ranked by demand',
-    badge: 'Shipped',
-    cat: 'ai',
-    bg: 'linear-gradient(155deg,#8c491a,#2e2b25)',
-    metric: 'Zero recurring token cost',
-    blurb: 'A reusable Python pipeline that reads unstructured customer feedback and quantifies what to build next.',
-    tags: ['Python', 'Theme Extraction', 'Customer Feedback', 'Roadmap Prioritisation'],
-    metrics: [
-      { value: '$0', label: 'recurring AI token cost' },
-      { value: 'Reusable', label: 'one pipeline, any feedback corpus' },
-      { value: 'Ranked', label: 'themes sized by demand, not volume' }
-    ],
-    gist: 'Customer feedback arrived as thousands of unstructured comments and left as somebody’s favourite quote in a slide. I built a reusable Python pipeline that surfaces emerging themes and quantifies demand, so roadmap arguments get settled with a number.',
-    sections: [
-      { kicker: 'the problem', head: 'Everyone had a favourite quote.',
-        body: 'Unstructured feedback is easy to collect and almost impossible to prioritise with. Whoever read the most comments won the argument, and nobody could size a theme.' },
-      { kicker: 'what I built', head: 'A pipeline, not a subscription.',
-        body: 'Reusable Python that identifies emerging themes across the corpus and quantifies demand behind each one. I deliberately built it without a per-token dependency, so it can be re-run as often as the roadmap needs it.',
-        pull: 'A tool with a recurring cost tends to stop being used.' }
-    ],
-    href: null
-  },
-
   /* -------------------------------------------------------------- Shipped at scale */
   {
     id: 'opt-in-rebuild',
@@ -213,6 +124,95 @@ const PROJECTS = [
         pull: 'I worked on adoption first and automation second, so the fast tool actually gets opened.' },
       { kicker: 'the result', head: '82% off the clock.',
         body: 'Turnaround dropped 82%, workflow efficiency rose 60%, and the analyst bottleneck stopped being a scheduling conversation.' }
+    ],
+    href: null
+  },
+
+  /* ---------------------------------------------------------------- AI & Agentic */
+  {
+    id: 'po-copilot',
+    art: './assets/posters/po-copilot.svg', artType: 'line',
+    title: 'PO Copilot',
+    initial: 'P',
+    kicker: 'Built for me. Adopted by the team.',
+    badge: 'Shipped',
+    cat: 'ai',
+    bg: 'linear-gradient(155deg,#b2622d,#402310)',
+    metric: 'Analytics intake: 30–45 min → ~5',
+    blurb: 'A personal AI workflow for writing better PRDs and stories. My team of Product Owners adopted it, and it is now being adopted across American Airlines.',
+    tags: ['Agentic Workflow', 'RAG', 'Vector Embeddings', 'Azure DevOps API', 'Python'],
+    metrics: [
+      { value: '~5 min', label: 'analytics intake, down from 30–45' },
+      { value: '2-pass', label: 'keyword + semantic rule retrieval' },
+      { value: '1 cmd', label: 'setup for a non-technical PO' }
+    ],
+    gist: 'I built PO Copilot to help myself write better Feature PRDs and User Stories and catch edge cases I don\'t always think of alone. It grew, one real problem at a time, into a tool that also generates my analytics intake documents, posts straight to Azure DevOps, and checks drafts against our team\'s Business Rules and Definition of Ready. My team of Product Owners adopted it, I shared it with our CTIO, and it is now being adopted across American Airlines because I championed it.',
+    sections: [
+      { kicker: 'the origin', head: 'I wanted the AI to question me, not guess for me.',
+        body: 'I write good PRDs, but I don\'t always catch every edge case alone. I didn\'t want AI filling gaps with assumptions, so I built a workflow that interrogates my brain dump instead of the other way around.' },
+      { kicker: 'how it grew', head: 'One problem kept leading to the next.',
+        body: 'Analytics intake, Azure DevOps posting and platform duplication, Definition of Ready grading, a Business Rules migration into BookStack with real RAG on top. Each piece got added because I hit the next real need, not because I planned it upfront.' },
+      { kicker: 'the principles', head: 'AI drafts, I approve, then it posts.',
+        body: 'Nothing reaches the backlog without me saying so. I also stayed on our existing Copilot license instead of a new vendor, and kept the build simple on purpose, since adoption depended on it, not on how impressive it looked.',
+        pull: 'Something simple that works and proves its value beats something impressive that never gets used.' },
+      { kicker: 'the reception', head: 'Adoption was the real signal.',
+        body: 'It started with me, then one PO on mobile, then my team of Product Owners. I shared it with our CTIO, and it is now being adopted across the company because I championed it.' }
+    ],
+    href: './projects/po-copilot.html'
+  },
+  {
+    id: 'ma-origination',
+    art: './assets/posters/ma-origination.svg', artType: 'line',
+    title: 'M&A Research',
+    initial: 'M',
+    kicker: 'Independent build: research that checks itself',
+    badge: 'Shipped',
+    cat: 'ai',
+    bg: 'linear-gradient(155deg,#645c50,#2e2b25)',
+    metric: 'Every claim checked against its source',
+    blurb: 'A research workflow that verifies and corrects itself and explains an industry in plain language, plus one home for every client’s investment thesis.',
+    tags: ['Multi-Agent Orchestration', 'Claude Code', 'Verification Loop', 'Human-in-the-Loop', 'Python'],
+    metrics: [
+      { value: '4', label: 'agent relay: research → verify → edit → publish' },
+      { value: '45–60', label: 'minutes to a sourced industry report' },
+      { value: '1', label: 'central home for client theses and notes' }
+    ],
+    gist: 'We needed to understand an industry before talking to anyone in it, and what we knew about our clients lived in people’s heads. I built a research workflow that validates and corrects its own findings, and one searchable place for client theses and conversation notes. It is in use at the firm. AI drafts, humans decide.',
+    sections: [
+      { kicker: 'the research', head: 'Research that argues with itself.',
+        body: 'A researcher agent drafts. A verifier checks each claim against the source cited for it, flags mismatches and sends them back to be rewritten until the report passes. An editor then tightens it into clear language and a publisher formats it.',
+        pull: 'A wrong fact handed to a client is worse than moving a few minutes slower.' },
+      { kicker: 'the memory', head: 'One place for what the firm knows.',
+        body: 'Each private-equity client has a profile holding their investment thesis and what they have told us. New notes from calls are folded in, so a change of priority is there the next time someone searches. The team also builds targeted lists from it.' },
+      { kicker: 'what’s next', head: 'Ask it in plain English.',
+        body: 'Move from keyword search to a chat interface over the same data, so a rep can ask which clients would want a given company. A person still decides.' }
+    ],
+    href: './projects/ai-origination-system.html'
+  },
+  {
+    id: 'voice-of-customer',
+    art: './assets/posters/voice-of-customer.svg', artType: 'line',
+    title: 'Voice of Customer',
+    initial: 'V',
+    kicker: 'Thousands of comments, ranked by demand',
+    badge: 'Shipped',
+    cat: 'ai',
+    bg: 'linear-gradient(155deg,#8c491a,#2e2b25)',
+    metric: 'Zero recurring token cost',
+    blurb: 'A reusable Python pipeline that reads unstructured customer feedback and quantifies what to build next.',
+    tags: ['Python', 'Theme Extraction', 'Customer Feedback', 'Roadmap Prioritisation'],
+    metrics: [
+      { value: '$0', label: 'recurring AI token cost' },
+      { value: 'Reusable', label: 'one pipeline, any feedback corpus' },
+      { value: 'Ranked', label: 'themes sized by demand, not volume' }
+    ],
+    gist: 'Customer feedback arrived as thousands of unstructured comments and left as somebody’s favourite quote in a slide. I built a reusable Python pipeline that surfaces emerging themes and quantifies demand, so roadmap arguments get settled with a number.',
+    sections: [
+      { kicker: 'the problem', head: 'Everyone had a favourite quote.',
+        body: 'Unstructured feedback is easy to collect and almost impossible to prioritise with. Whoever read the most comments won the argument, and nobody could size a theme.' },
+      { kicker: 'what I built', head: 'A pipeline, not a subscription.',
+        body: 'Reusable Python that identifies emerging themes across the corpus and quantifies demand behind each one. I deliberately built it without a per-token dependency, so it can be re-run as often as the roadmap needs it.',
+        pull: 'A tool with a recurring cost tends to stop being used.' }
     ],
     href: null
   },
@@ -347,13 +347,14 @@ const PROJECTS = [
   }
 ];
 
+/* Each skill points at the project that backs it up. */
 const SKILLS = [
-  { name: 'Product strategy & roadmapping',   pct: 90, note: 'Aha!, and opinions' },
-  { name: 'Customer discovery & research',    pct: 88, note: 'the part that moves the roadmap' },
-  { name: 'Agentic AI & workflow design',     pct: 86, note: 'shipped one to my own team' },
-  { name: 'Data pipelines & analysis',        pct: 88, note: 'Python and SQL, no shame' },
-  { name: 'Prompt & context engineering',     pct: 90, note: 'version-controlled, like code' },
-  { name: 'Solution architecture',            pct: 86, note: 'enough to build it myself' }
+  { name: 'Product strategy & roadmapping',   note: 'Aha!, and opinions',             proof: 'one-way-of-working' },
+  { name: 'Growth & customer journeys',       note: 'change the offer, then the ask', proof: 'opt-in-rebuild' },
+  { name: 'Customer discovery & research',    note: 'the part that moves the roadmap', proof: 'voice-of-customer' },
+  { name: 'Agentic AI & workflow design',     note: 'shipped one to my own team',     proof: 'po-copilot' },
+  { name: 'Data pipelines & analysis',        note: 'Python and SQL, no shame',       proof: 'the-82-percent-pipeline' },
+  { name: 'Building it myself',               note: 'all the way to the App Store',   proof: 'full-squish' }
 ];
 
 const TOOLS = ['Claude Code', 'Copilot CLI', 'Azure DevOps', 'Aha! Roadmaps', 'Python', 'SQL',
